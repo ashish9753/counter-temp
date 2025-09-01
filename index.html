@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            background: linear-gradient(-45deg, #0f0f23, #1a0033, #0d1b2a, #000000);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.3); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(-20px) scale(0.8); }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%) rotateY(-90deg); opacity: 0; }
+            to { transform: translateX(0) rotateY(0); opacity: 1; }
+        }
+        
+        @keyframes counterPop {
+            0% { transform: scale(1) rotateY(0deg); }
+            50% { transform: scale(1.2) rotateY(180deg); }
+            100% { transform: scale(1) rotateY(360deg); }
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .animate-slideIn {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .counter-pop {
+            animation: counterPop 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-black text-white cursor-pointer min-h-screen overflow-hidden" onclick="incrementCounter()">
+    <!-- Radha Radha Background Text -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-10 left-5 text-6xl font-bold text-gray-800 opacity-5 transform rotate-12 animate-float">Radha</div>
+        <div class="absolute top-20 right-10 text-5xl font-bold text-gray-700 opacity-10 transform -rotate-6 animate-pulse-custom">Radha</div>
+        <div class="absolute top-32 left-1/3 text-7xl font-bold text-gray-800 opacity-8 transform rotate-45 animate-float" style="animation-delay: 1s;">Radha</div>
+        <div class="absolute top-16 right-1/4 text-4xl font-bold text-gray-900 opacity-15 transform -rotate-12 animate-pulse-custom" style="animation-delay: 2s;">Radha</div>
+        
+        <div class="absolute top-1/4 left-10 text-5xl font-bold text-gray-800 opacity-8 transform rotate-6 animate-float" style="animation-delay: 0.5s;">Radha</div>
+        <div class="absolute top-1/3 right-5 text-6xl font-bold text-gray-700 opacity-12 transform -rotate-24 animate-pulse-custom" style="animation-delay: 1.5s;">Radha</div>
+        <div class="absolute top-1/4 left-1/2 text-8xl font-bold text-gray-900 opacity-6 transform rotate-30 animate-float" style="animation-delay: 3s;">Radha</div>
+        <div class="absolute top-40 right-1/3 text-4xl font-bold text-gray-800 opacity-10 transform -rotate-18 animate-pulse-custom" style="animation-delay: 2.5s;">Radha</div>
+        
+        <div class="absolute top-1/2 left-8 text-7xl font-bold text-gray-700 opacity-7 transform rotate-15 animate-float" style="animation-delay: 1.2s;">Radha</div>
+        <div class="absolute top-1/2 right-12 text-5xl font-bold text-gray-800 opacity-9 transform -rotate-8 animate-pulse-custom" style="animation-delay: 0.8s;">Radha</div>
+        <div class="absolute top-1/2 left-1/4 text-6xl font-bold text-gray-900 opacity-8 transform rotate-36 animate-float" style="animation-delay: 2.2s;">Radha</div>
+        <div class="absolute top-1/2 right-1/4 text-4xl font-bold text-gray-700 opacity-12 transform -rotate-20 animate-pulse-custom" style="animation-delay: 1.8s;">Radha</div>
+        <div class="absolute top-1/2 left-1/3 text-8xl font-bold text-gray-800 opacity-5 transform rotate-42 animate-float" style="animation-delay: 3.5s;">Radha</div>
+        <div class="absolute top-1/2 right-1/3 text-5xl font-bold text-gray-900 opacity-10 transform -rotate-30 animate-pulse-custom" style="animation-delay: 4s;">Radha</div>
+        
+        <div class="absolute top-3/4 left-6 text-6xl font-bold text-gray-700 opacity-8 transform rotate-24 animate-float" style="animation-delay: 0.3s;">Radha</div>
+        <div class="absolute top-3/4 right-8 text-7xl font-bold text-gray-800 opacity-7 transform -rotate-12 animate-pulse-custom" style="animation-delay: 1.3s;">Radha</div>
+        <div class="absolute top-3/4 left-1/4 text-4xl font-bold text-gray-900 opacity-15 transform rotate-48 animate-float" style="animation-delay: 2.8s;">Radha</div>
+        <div class="absolute top-3/4 right-1/4 text-5xl font-bold text-gray-700 opacity-9 transform -rotate-36 animate-pulse-custom" style="animation-delay: 3.3s;">Radha</div>
+        <div class="absolute top-3/4 left-1/2 text-6xl font-bold text-gray-800 opacity-6 transform rotate-18 animate-float" style="animation-delay: 4.2s;">Radha</div>
+        
+        <div class="absolute bottom-20 left-12 text-5xl font-bold text-gray-900 opacity-10 transform rotate-8 animate-float" style="animation-delay: 0.7s;">Radha</div>
+        <div class="absolute bottom-16 right-16 text-6xl font-bold text-gray-700 opacity-8 transform -rotate-15 animate-pulse-custom" style="animation-delay: 1.7s;">Radha</div>
+        <div class="absolute bottom-24 left-1/3 text-7xl font-bold text-gray-800 opacity-6 transform rotate-33 animate-float" style="animation-delay: 2.5s;">Radha</div>
+        <div class="absolute bottom-12 right-1/3 text-4xl font-bold text-gray-900 opacity-12 transform -rotate-24 animate-pulse-custom" style="animation-delay: 3.8s;">Radha</div>
+        <div class="absolute bottom-28 left-1/4 text-8xl font-bold text-gray-700 opacity-5 transform rotate-54 animate-float" style="animation-delay: 4.5s;">Radha</div>
+        <div class="absolute bottom-8 right-1/4 text-5xl font-bold text-gray-800 opacity-9 transform -rotate-42 animate-pulse-custom" style="animation-delay: 5s;">Radha</div>
+        
+        <!-- Additional scattered Radha text -->
+        <div class="absolute top-1/6 left-3/4 text-4xl font-bold text-gray-900 opacity-8 transform rotate-60 animate-float" style="animation-delay: 1.4s;">Radha</div>
+        <div class="absolute top-5/6 left-1/6 text-6xl font-bold text-gray-700 opacity-7 transform -rotate-48 animate-pulse-custom" style="animation-delay: 2.1s;">Radha</div>
+        <div class="absolute top-2/3 left-5/6 text-5xl font-bold text-gray-800 opacity-9 transform rotate-72 animate-float" style="animation-delay: 3.7s;">Radha</div>
+        <div class="absolute top-1/3 left-1/6 text-7xl font-bold text-gray-900 opacity-6 transform -rotate-54 animate-pulse-custom" style="animation-delay: 4.1s;">Radha</div>
+        <div class="absolute top-5/6 left-3/4 text-4xl font-bold text-gray-700 opacity-11 transform rotate-18 animate-float" style="animation-delay: 0.9s;">Radha</div>
+        <div class="absolute top-1/6 left-1/6 text-8xl font-bold text-gray-800 opacity-4 transform -rotate-66 animate-pulse-custom" style="animation-delay: 2.7s;">Radha</div>
+    </div>
+    
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-1">
+        <div class="absolute top-10 left-10 w-32 h-32 bg-blue-500 rounded-full opacity-10 animate-float"></div>
+        <div class="absolute top-1/2 right-20 w-20 h-20 bg-purple-500 rounded-full opacity-15 animate-pulse-custom"></div>
+        <div class="absolute bottom-20 left-1/4 w-24 h-24 bg-cyan-500 rounded-full opacity-10 animate-float" style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/4 right-1/3 w-16 h-16 bg-pink-500 rounded-full opacity-20 animate-pulse-custom" style="animation-delay: 2s;"></div>
+    </div>
+    <div class="container mx-auto px-4 py-8 min-h-screen flex flex-col relative z-10">
+        <!-- Header with Settings -->
+        <div class="flex justify-between items-center mb-8 animate-slideIn">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-400 bg-clip-text text-transparent animate-pulse-custom">Counter App</h1>
+            <button onclick="toggleSettings(event)" class="glass-effect hover:bg-opacity-40 px-6 py-3 rounded-xl transition-all duration-500 backdrop-blur-sm animate-glow transform hover:scale-110">
+                ⚙️ Settings
+            </button>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settingsPanel" class="glass-effect rounded-2xl p-8 mb-8 hidden animate-fadeIn border border-gray-700">
+            <h3 class="text-2xl font-semibold mb-6 bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Counter Settings</h3>
+            <div class="space-y-6">
+                <div>
+                    <label for="limitInput" class="block text-lg font-medium mb-3 text-gray-300">Set Counter Limit:</label>
+                    <input 
+                        type="number" 
+                        id="limitInput" 
+                        min="1" 
+                        max="9999" 
+                        value="10"
+                        class="w-full px-4 py-3 glass-effect border border-gray-600 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                        onclick="event.stopPropagation()"
+                        onchange="updateLimit()"
+                    >
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="resetCounter(event)" class="flex-1 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105 font-semibold">
+                        🔄 Reset Counter
+                    </button>
+                    <button onclick="toggleSettings(event)" class="flex-1 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105 font-semibold">
+                        ✓ Done
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Counter Display -->
+        <div class="flex-1 flex flex-col items-center justify-center text-center animate-fadeIn">
+            <div class="glass-effect rounded-3xl p-16 shadow-2xl border border-gray-700 animate-glow transform hover:scale-105 transition-all duration-500">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-medium mb-4 text-gray-300 animate-float">Current Count</h2>
+                    <div id="counterDisplay" class="text-9xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-pulse-custom">
+                        0
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="text-xl text-gray-300">
+                        Limit: <span id="limitDisplay" class="font-bold text-yellow-400 animate-pulse-custom">10</span>
+                    </div>
+                    <div class="text-base text-gray-400 animate-float" style="animation-delay: 0.5s;">
+                        Click anywhere to count
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full max-w-lg mt-10 animate-slideIn" style="animation-delay: 0.3s;">
+                <div class="glass-effect rounded-full h-4 overflow-hidden border border-gray-700">
+                    <div id="progressBar" class="bg-gradient-to-r from-green-400 via-cyan-500 to-blue-600 h-full rounded-full transition-all duration-700 ease-out animate-pulse-custom" style="width: 0%"></div>
+                </div>
+                <div class="text-center mt-3 text-lg text-gray-300">
+                    Progress: <span id="progressText" class="font-bold text-cyan-400">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="statusMessage" class="text-center py-4"></div>
+
+        <!-- Achievement Display -->
+        <div id="achievementBanner" class="fixed top-0 left-0 right-0 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 text-black text-center py-6 transform -translate-y-full transition-all duration-700 z-50 hidden animate-pulse-custom">
+            <div class="text-2xl font-bold animate-float">🎉 LIMIT REACHED! 🎉</div>
+            <div class="text-lg animate-float" style="animation-delay: 0.2s;">Great job! You've reached your goal!</div>
+        </div>
+    </div>
+
+    <script>
+        let currentCount = 0;
+        let counterLimit = 10;
+        let isLimitReached = false;
+
+        // DOM Elements
+        const counterDisplay = document.getElementById('counterDisplay');
+        const limitDisplay = document.getElementById('limitDisplay');
+        const limitInput = document.getElementById('limitInput');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const statusMessage = document.getElementById('statusMessage');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const achievementBanner = document.getElementById('achievementBanner');
+
+        // Initialize the app
+        function init() {
+            updateDisplay();
+            updateProgress();
+        }
+
+        // Increment counter when screen is clicked
+        function incrementCounter() {
+            if (isLimitReached) {
+                showMessage("Counter has reached its limit! Reset to continue.", "text-yellow-300");
+                return;
+            }
+
+            currentCount++;
+            updateDisplay();
+            updateProgress();
+
+            // Check if limit is reached
+            if (currentCount >= counterLimit) {
+                reachLimit();
+            }
+        }
+
+        // Update counter display
+        function updateDisplay() {
+            counterDisplay.textContent = currentCount;
+            
+            // Add cool animation effect
+            counterDisplay.classList.add('counter-pop');
+            setTimeout(() => {
+                counterDisplay.classList.remove('counter-pop');
+            }, 600);
+            
+            // Add random glow effect
+            const randomColor = ['from-cyan-400', 'from-purple-400', 'from-green-400', 'from-pink-400', 'from-yellow-400'][Math.floor(Math.random() * 5)];
+            counterDisplay.className = `text-9xl font-bold bg-gradient-to-r ${randomColor} via-blue-500 to-purple-600 bg-clip-text text-transparent animate-pulse-custom`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const percentage = Math.min((currentCount / counterLimit) * 100, 100);
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = Math.round(percentage) + '%';
+
+            // Change progress bar color and add glow based on progress
+            if (percentage < 30) {
+                progressBar.className = 'bg-gradient-to-r from-green-400 via-cyan-500 to-blue-600 h-full rounded-full transition-all duration-700 ease-out animate-pulse-custom';
+            } else if (percentage < 60) {
+                progressBar.className = 'bg-gradient-to-r from-blue-400 via-purple-500 to-cyan-600 h-full rounded-full transition-all duration-700 ease-out animate-pulse-custom';
+            } else if (percentage < 85) {
+                progressBar.className = 'bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 h-full rounded-full transition-all duration-700 ease-out animate-pulse-custom';
+            } else {
+                progressBar.className = 'bg-gradient-to-r from-red-500 via-pink-500 to-purple-600 h-full rounded-full transition-all duration-700 ease-out animate-pulse-custom';
+            }
+            
+            // Add progress text color animation
+            if (percentage < 50) {
+                progressText.className = 'font-bold text-cyan-400 animate-pulse-custom';
+            } else if (percentage < 80) {
+                progressText.className = 'font-bold text-orange-400 animate-pulse-custom';
+            } else {
+                progressText.className = 'font-bold text-red-400 animate-pulse-custom';
+            }
+        }
+
+        // Handle reaching the limit
+        function reachLimit() {
+            isLimitReached = true;
+            
+            // Vibrate the device (if supported)
+            if (navigator.vibrate) {
+                // Enhanced vibration pattern
+                navigator.vibrate([300, 150, 300, 150, 300, 150, 500]);
+            }
+
+            // Show achievement banner with enhanced animation
+            achievementBanner.classList.remove('hidden');
+            achievementBanner.style.transform = 'translateY(0)';
+            achievementBanner.classList.add('animate-pulse-custom');
+            
+            // Hide banner after 4 seconds
+            setTimeout(() => {
+                achievementBanner.style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    achievementBanner.classList.add('hidden');
+                    achievementBanner.classList.remove('animate-pulse-custom');
+                }, 700);
+            }, 4000);
+
+            // Change counter to golden celebration color with special animation
+            counterDisplay.className = 'text-9xl font-bold bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 bg-clip-text text-transparent animate-pulse-custom';
+            
+            // Add screen flash effect
+            document.body.style.animation = 'none';
+            document.body.style.background = 'linear-gradient(-45deg, #FFD700, #FF6B35, #F7931E, #FFD700)';
+            document.body.style.backgroundSize = '400% 400%';
+            setTimeout(() => {
+                document.body.style.animation = 'gradientShift 8s ease infinite';
+                document.body.style.background = 'linear-gradient(-45deg, #0f0f23, #1a0033, #0d1b2a, #000000)';
+                document.body.style.backgroundSize = '400% 400%';
+            }, 1000);
+            
+            showMessage("🎉 Congratulations! You've reached your limit!", "text-yellow-400 text-xl font-bold animate-pulse-custom");
+        }
+
+        // Update the limit
+        function updateLimit() {
+            const newLimit = parseInt(limitInput.value);
+            if (newLimit > 0 && newLimit <= 9999) {
+                counterLimit = newLimit;
+                limitDisplay.textContent = counterLimit;
+                updateProgress();
+                
+                // Reset limit reached status if new limit is higher than current count
+                if (currentCount < counterLimit) {
+                    isLimitReached = false;
+                    counterDisplay.className = 'text-9xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-pulse-custom';
+                    showMessage("Limit updated to " + counterLimit, "text-blue-400 font-semibold animate-fadeIn");
+                }
+            } else {
+                limitInput.value = counterLimit;
+                showMessage("Please enter a valid limit (1-9999)", "text-red-400");
+            }
+        }
+
+        // Reset counter
+        function resetCounter(event) {
+            event.stopPropagation();
+            currentCount = 0;
+            isLimitReached = false;
+            counterDisplay.className = 'text-9xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-pulse-custom';
+            updateDisplay();
+            updateProgress();
+            showMessage("Counter reset to 0", "text-green-400 font-semibold animate-fadeIn");
+        }
+
+        // Toggle settings panel
+        function toggleSettings(event) {
+            event.stopPropagation();
+            settingsPanel.classList.toggle('hidden');
+            if (!settingsPanel.classList.contains('hidden')) {
+                settingsPanel.classList.add('animate-fadeIn');
+            }
+        }
+
+        // Show status message
+        function showMessage(message, className = "text-white") {
+            statusMessage.textContent = message;
+            statusMessage.className = `text-center py-4 ${className}`;
+            statusMessage.style.animation = 'fadeIn 0.6s ease-out';
+            
+            // Clear message after 4 seconds
+            setTimeout(() => {
+                statusMessage.style.animation = 'fadeOut 0.6s ease-out';
+                setTimeout(() => {
+                    statusMessage.textContent = '';
+                }, 600);
+            }, 4000);
+        }
+
+        // Prevent double-tap zoom on mobile
+        document.addEventListener('touchstart', function(e) {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        });
+
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Initialize app when page loads
+        window.addEventListener('load', init);
+
+        // Add CSS animation classes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .animate-fadeIn {
+                animation: fadeIn 0.3s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
